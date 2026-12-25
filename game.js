@@ -2,8 +2,10 @@ const SYMBOLS = [
   "Starfish", "Shell", "Crab", "Chair", "Whale", "Waves", "Octopus", "Jellyfish",
   "Sailboat", "Lighthouse", "Palm Tree", "Beach Ball", "Umbrella", "Bucket", "Flip-Flops",
 ];
-const MIN_SYMBOLS = 8;
-const MAX_SETS = 3; // sets of three per symbol, so 9 tiles
+const TILES_PER_SYMBOL = 6;
+// How many new symbols arrive at each stage, from the top of the piles down.
+// Starting with only five keeps early matches within reach.
+const STAGES = [5, 3, 3, 4];
 const SIDE_PILE_SIZE = 8;
 const BANK_SIZE = 7;
 const FLY_MS = 280;
@@ -18,14 +20,12 @@ const STAY_SIZE = 7;
 const HAND_SIZE = 3;
 
 // Main pile, bottom layer first. Each entry is row: [columns], in half-tile steps.
+// 74 tiles: with the side piles that makes 90, the most that 15 symbols at 6 each can fill.
 const LAYERS = [
-  // Buried: fully hidden at the start (13 tiles)
-  { 3: [3, 5, 7], 8: [4, 6, 8] },
-  { 2: [2, 4, 6, 8], 7: [5, 7, 9] },
-  // At least partly visible at the start (43 tiles)
-  { 0: [2, 8], 2: [0, 10], 8: [0, 10] },
-  { 1: [1, 3, 5, 7, 9], 3: [1, 9], 7: [1, 9], 9: [1, 3, 5, 7, 9] },
-  { 2: [2, 4, 6, 8], 8: [2, 4, 6, 8] },
+  { 1: [1, 3, 7, 9], 3: [1, 5, 9], 5: [3, 7], 7: [1, 9] },
+  { 0: [2, 8], 2: [0, 2, 4, 6, 8, 10], 4: [2, 8], 6: [2, 8], 8: [0, 2, 4, 6, 8, 10] },
+  { 1: [1, 3, 5, 7, 9], 3: [1, 3, 7, 9], 7: [1, 3, 7, 9], 9: [1, 3, 5, 7, 9] },
+  { 2: [2, 4, 6, 8], 4: [2, 8], 6: [2, 8], 8: [2, 4, 6, 8] },
   { 3: [3, 5, 7], 5: [3, 5, 7], 7: [3, 5, 7] },
   { 4: [2, 4, 8], 6: [2, 6, 8] },
 ];
@@ -42,26 +42,36 @@ function shuffle(list) {
   return list;
 }
 
-// Picks 8 to 15 symbols and hands them out in sets of three, at most 9 tiles each.
-function dealSymbols(total) {
-  const sets = total / 3;
-  if (!Number.isInteger(sets) || sets < SYMBOLS.length || sets > MIN_SYMBOLS * MAX_SETS) {
-    throw new Error(`${total} tiles cannot be dealt within the symbol rules`);
-  }
-  const count = MIN_SYMBOLS + Math.floor(Math.random() * (SYMBOLS.length - MIN_SYMBOLS + 1));
-  const chosen = shuffle([...SYMBOLS]).slice(0, count);
-  // Every chosen symbol gets one set; the rest are drawn from what the limit still allows.
-  const spare = shuffle(chosen.flatMap((symbol) => Array(MAX_SETS - 1).fill(symbol)));
-  const dealt = [...chosen, ...spare.slice(0, sets - count)];
-  return shuffle(dealt.flatMap((symbol) => [symbol, symbol, symbol]));
-}
-
+// Every symbol gets six tiles. Which symbols come first is random, but each stage's
+// tiles sit above the next stage's, in the main pile and in both side piles.
 function dealGame() {
-  const deck = dealSymbols(PILE_SPOTS.length + SIDE_PILE_SIZE * 2);
+  const total = PILE_SPOTS.length + SIDE_PILE_SIZE * 2;
+  if (total !== SYMBOLS.length * TILES_PER_SYMBOL) throw new Error(`${total} tiles do not fit the symbol rules`);
+
+  const symbols = shuffle([...SYMBOLS]);
+  const pileDeck = [];
+  const sideDeck = [];
+  for (const [i, count] of STAGES.entries()) {
+    const tiles = shuffle(symbols.splice(0, count).flatMap((symbol) => Array(TILES_PER_SYMBOL).fill(symbol)));
+    // Each stage gives the side piles their fair share; the last one fills what is left.
+    const share = i === STAGES.length - 1
+      ? SIDE_PILE_SIZE * 2 - sideDeck.length
+      : Math.round((tiles.length / total) * SIDE_PILE_SIZE * 2);
+    sideDeck.push(...tiles.splice(0, share));
+    pileDeck.push(...tiles);
+  }
+
+  const pile = PILE_SPOTS.map((spot) => ({ ...spot }));
+  shuffle([...pile])
+    .sort((a, b) => b.layer - a.layer)
+    .forEach((tile, i) => { tile.symbol = pileDeck[i]; });
+
+  // The last tile of a side pile is its top one.
+  const bottomFirst = sideDeck.reverse();
   return {
-    pile: PILE_SPOTS.map((spot) => ({ ...spot, symbol: deck.pop() })),
-    left: deck.splice(0, SIDE_PILE_SIZE), // last one is on top
-    right: deck.splice(0, SIDE_PILE_SIZE),
+    pile,
+    left: bottomFirst.filter((_, i) => i % 2 === 0),
+    right: bottomFirst.filter((_, i) => i % 2 === 1),
     stay: [],
     bank: [],
   };
