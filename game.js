@@ -4,8 +4,10 @@ const SYMBOLS = [
 ];
 const TILES_PER_SYMBOL = 6;
 // How many new symbols arrive at each stage, from the top of the piles down.
-// Starting with only five keeps early matches within reach.
 const STAGES = [5, 3, 3, 4];
+// The share of all tiles that then trade places at random, anywhere in the piles.
+// 0 is very easy, 1 is a completely random deal. Small changes matter a lot.
+const MIXED_SHARE = 0.4;
 const SIDE_PILE_SIZE = 8;
 const BANK_SIZE = 7;
 const FLY_MS = 280;
@@ -20,12 +22,13 @@ const STAY_SIZE = 7;
 const HAND_SIZE = 3;
 
 // Main pile, bottom layer first. Each entry is row: [columns], in half-tile steps.
-// 74 tiles: with the side piles that makes 90, the most that 15 symbols at 6 each can fill.
+// Every layer except the top one mirrors left to right and top to bottom around column 5, row 5.
+// 74 tiles: with the side piles that makes 90, exactly 15 symbols at 6 each.
 const LAYERS = [
-  { 1: [1, 3, 7, 9], 3: [1, 5, 9], 5: [3, 7], 7: [1, 9] },
-  { 0: [2, 8], 2: [0, 2, 4, 6, 8, 10], 4: [2, 8], 6: [2, 8], 8: [0, 2, 4, 6, 8, 10] },
+  { 1: [1, 9], 3: [5], 5: [3, 7], 7: [5], 9: [1, 9] },
+  { 0: [2, 8], 2: [0, 2, 4, 6, 8, 10], 4: [2, 8], 6: [2, 8], 8: [0, 2, 4, 6, 8, 10], 10: [2, 8] },
   { 1: [1, 3, 5, 7, 9], 3: [1, 3, 7, 9], 7: [1, 3, 7, 9], 9: [1, 3, 5, 7, 9] },
-  { 2: [2, 4, 6, 8], 4: [2, 8], 6: [2, 8], 8: [2, 4, 6, 8] },
+  { 2: [2, 4, 6, 8], 4: [2, 8], 5: [5], 6: [2, 8], 8: [2, 4, 6, 8] },
   { 3: [3, 5, 7], 5: [3, 5, 7], 7: [3, 5, 7] },
   { 4: [2, 4, 8], 6: [2, 6, 8] },
 ];
@@ -42,8 +45,8 @@ function shuffle(list) {
   return list;
 }
 
-// Every symbol gets six tiles. Which symbols come first is random, but each stage's
-// tiles sit above the next stage's, in the main pile and in both side piles.
+// Every symbol gets six tiles. They are first laid out in stages, with random symbols
+// in each, and then a share of them is mixed across all the piles.
 function dealGame() {
   const total = PILE_SPOTS.length + SIDE_PILE_SIZE * 2;
   if (total !== SYMBOLS.length * TILES_PER_SYMBOL) throw new Error(`${total} tiles do not fit the symbol rules`);
@@ -68,10 +71,19 @@ function dealGame() {
 
   // The last tile of a side pile is its top one.
   const bottomFirst = sideDeck.reverse();
+  const left = bottomFirst.filter((_, i) => i % 2 === 0);
+  const right = bottomFirst.filter((_, i) => i % 2 === 1);
+
+  const dealt = [...pile.map((tile) => tile.symbol), ...left, ...right];
+  const places = shuffle([...dealt.keys()]).slice(0, Math.round(total * MIXED_SHARE));
+  const mixed = shuffle(places.map((place) => dealt[place]));
+  places.forEach((place, i) => { dealt[place] = mixed[i]; });
+
+  pile.forEach((tile, i) => { tile.symbol = dealt[i]; });
   return {
     pile,
-    left: bottomFirst.filter((_, i) => i % 2 === 0),
-    right: bottomFirst.filter((_, i) => i % 2 === 1),
+    left: dealt.slice(pile.length, pile.length + SIDE_PILE_SIZE),
+    right: dealt.slice(pile.length + SIDE_PILE_SIZE),
     stay: [],
     bank: [],
   };
