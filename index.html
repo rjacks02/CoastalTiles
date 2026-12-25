@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Coastal Tiles</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A relaxing seashore tile game.">
+  <meta name="theme-color" content="#7fcfe0">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Coastal Tiles">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="home">
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="cloud cloud-3"></div>
+    <svg class="gull gull-1" viewBox="0 0 60 24"><path d="M3 15 Q16 1 30 15 Q44 1 57 15"/></svg>
+    <svg class="gull gull-2" viewBox="0 0 60 24"><path d="M3 15 Q16 1 30 15 Q44 1 57 15"/></svg>
+
+    <div class="sand"></div>
+    <div class="wet-sand"></div>
+    <div class="sea">
+      <div class="glints"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <svg class="boat" viewBox="0 0 80 84">
+      <path d="M40 4 V64" stroke="#7a5a3c" stroke-width="3"/>
+      <path d="M43 8 Q70 34 70 58 H43 Z" fill="#fffaf0"/>
+      <path d="M37 16 Q20 38 14 58 H37 Z" fill="#ff9b7d"/>
+      <path d="M8 64 H74 Q68 80 56 80 H24 Q13 80 8 64 Z" fill="#b5543f"/>
+    </svg>
+      <div class="wave wave-1"><svg viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="body" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V80 H0 Z"/><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg></div>
+      <div class="wave wave-2"><svg viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="body" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V80 H0 Z"/><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg></div>
+      <div class="wave wave-3"><svg viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="body" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V80 H0 Z"/><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg></div>
+    <div class="wash"><svg viewBox="0 0 2880 240" preserveAspectRatio="none">
+      <path class="body" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V190 Q2700 240 2520 190 T2160 190 T1800 190 T1440 190 T1080 190 T720 190 T360 190 T0 190 Z"/>
+      <path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/>
+      <path class="foam" d="M0 190 Q180 140 360 190 T720 190 T1080 190 T1440 190 T1800 190 T2160 190 T2520 190 T2880 190"/>
+    </svg></div>
+
+    <svg class="starfish" viewBox="-50 -50 100 100">
+      <path d="M0 -36 L10 -13 L34 -11 L16 5 L21 29 L0 17 L-21 29 L-16 5 L-34 -11 L-10 -13 Z" fill="#f4845f" stroke="#f4845f" stroke-width="14" stroke-linejoin="round"/>
+      <g fill="#ffd2b8"><circle r="3.5"/><circle cy="-16" r="2.8"/><circle cy="-29" r="2.2"/><circle cx="15" cy="-5" r="2.8"/><circle cx="28" cy="-9" r="2.2"/><circle cx="-15" cy="-5" r="2.8"/><circle cx="-28" cy="-9" r="2.2"/><circle cx="10" cy="13" r="2.8"/><circle cx="17" cy="23" r="2.2"/><circle cx="-10" cy="13" r="2.8"/><circle cx="-17" cy="23" r="2.2"/></g>
+    </svg>
+    <svg class="shell" viewBox="0 0 100 92">
+      <path d="M36 76 L30 90 H70 L64 76 Z" fill="#e9a3a0"/>
+      <path d="M50 82 C30 82 4 58 6 38 Q12 26 22 24 Q28 10 40 12 Q50 2 60 12 Q72 10 78 24 Q88 26 94 38 C96 58 70 82 50 82 Z" fill="#fbd3cb"/>
+      <path d="M50 80 V14 M46 80 L31 20 M54 80 L69 20 M42 79 L14 35 M58 79 L86 35" fill="none" stroke="#e9a3a0" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+  </div>
+
+  <main class="home">
+    <div class="intro">
+      <h1 aria-label="Coastal Tiles">
+        <span class="title" aria-hidden="true">
+          <span class="word"><span class="tile" style="--i:0">C</span><span class="tile" style="--i:1">O</span><span class="tile" style="--i:2">A</span><span class="tile" style="--i:3">S</span><span class="tile" style="--i:4">T</span><span class="tile" style="--i:5">A</span><span class="tile" style="--i:6">L</span></span>
+          <span class="word"><span class="tile" style="--i:7">T</span><span class="tile" style="--i:8">I</span><span class="tile" style="--i:9">L</span><span class="tile" style="--i:10">E</span><span class="tile" style="--i:11">S</span></span>
+        </span>
+      </h1>
+      <ul class="how-to">
+        <li>Tap tiles to move them to the bank.</li>
+        <li>Match 3 of a kind to clear them.</li>
+        <li>Don’t let the bank fill up!</li>
+      </ul>
+    </div>
+    <div class="actions">
+      <button id="start" class="start" type="button">Start Game</button>
+      <button id="new-game" class="home-button" type="button" hidden>New Game</button>
+    </div>
+  </main>
+  </div>
+
+  <main id="game" class="game" aria-label="Coastal Tiles game" hidden>
+    <svg class="shore" viewBox="0 0 440 200" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 24 Q55 0 110 24 T220 24 T330 24 T440 24 V200 H0 Z" fill="#cda66c" opacity=".55"/>
+      <path d="M0 38 Q55 14 110 38 T220 38 T330 38 T440 38 V200 H0 Z" fill="#f3dcae"/>
+      <path d="M0 22 Q55 -2 110 22 T220 22 T330 22 T440 22" fill="none" stroke="#fff" stroke-width="8" vector-effect="non-scaling-stroke"/>
+    </svg>
+    <div class="table">
+      <div class="layout">
+        <header class="top">
+          <button class="home-tile" id="leave" type="button" aria-label="Home"><img src="buttons/home.svg" alt=""></button>
+          <h1 class="logo" aria-label="Coastal Tiles">
+            <span class="title" aria-hidden="true">
+              <span class="word"><span class="tile" style="--i:0">C</span><span class="tile" style="--i:1">O</span><span class="tile" style="--i:2">A</span><span class="tile" style="--i:3">S</span><span class="tile" style="--i:4">T</span><span class="tile" style="--i:5">A</span><span class="tile" style="--i:6">L</span></span>
+              <span class="word"><span class="tile" style="--i:7">T</span><span class="tile" style="--i:8">I</span><span class="tile" style="--i:9">L</span><span class="tile" style="--i:10">E</span><span class="tile" style="--i:11">S</span></span>
+            </span>
+          </h1>
+        </header>
+        <div id="pile" class="pile"></div>
+        <div class="lower">
+          <div class="sides">
+            <div id="side-left" class="side side-left"></div>
+            <div id="side-right" class="side side-right"></div>
+          </div>
+          <div id="stay" class="stay"></div>
+          <div id="bank" class="bank"></div>
+        </div>
+        <div class="tools">
+          <button class="tool" id="hand" type="button" aria-label="Move three bank tiles to the stay"><span><img src="buttons/hand.svg" alt=""></span></button>
+          <button class="tool" id="arrow" type="button" aria-label="Undo last tile"><span><img src="buttons/arrow.svg" alt=""></span></button>
+          <button class="tool" id="star" type="button" aria-label="Shuffle the piles"><span><img src="buttons/star.svg" alt=""></span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="shuffle-wave" class="shuffle-wave" aria-hidden="true" hidden>
+      <svg class="edge edge-back" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="body" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V0 H0 Z"/><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+      <svg class="edge edge-front" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="body" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V0 H0 Z"/><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+      <svg class="ripple ripple-1" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+      <svg class="ripple ripple-2" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+      <svg class="ripple ripple-3" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+    </div>
+
+    <div id="ending" class="ending" role="dialog" aria-modal="true" aria-labelledby="ending-title" aria-describedby="ending-text" hidden>
+      <div class="tide" aria-hidden="true">
+        <svg class="edge edge-back" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="body" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V0 H0 Z"/><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+        <svg class="edge edge-front" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="body" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40 V0 H0 Z"/><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+        <svg class="ripple ripple-1" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+        <svg class="ripple ripple-2" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+        <svg class="ripple ripple-3" viewBox="0 0 2880 80" preserveAspectRatio="none"><path class="crest" d="M0 40 Q180 0 360 40 T720 40 T1080 40 T1440 40 T1800 40 T2160 40 T2520 40 T2880 40"/></svg>
+      </div>
+      <div id="shower" class="shower" aria-hidden="true"></div>
+      <div id="ending-card" class="card">
+        <img id="ending-art" alt="">
+        <h2 id="ending-title"></h2>
+        <p id="ending-text"></p>
+        <button id="ending-primary" class="start" type="button"></button>
+        <button id="ending-secondary" class="home-button" type="button"></button>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

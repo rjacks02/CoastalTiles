@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+
+# Editors
+.vscode/
+.idea/
+
+# Claude Code local settings
+.claude/
+
+# Logs and secrets, in case any ever appear
+*.log
+.env
+.env.*

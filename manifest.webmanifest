@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Coastal Tiles",
+  "short_name": "Coastal Tiles",
+  "description": "A relaxing seashore tile game.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3dcae",
+  "theme_color": "#7fcfe0",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

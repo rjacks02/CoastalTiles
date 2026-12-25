@@ -1,0 +1,533 @@
+/* Designed at 440 x 956 (iPhone 18 Pro Max), fluid for other phones. */
+:root {
+  --navy: #0d4257;
+  --sand: #f3dcae;
+  --tile: clamp(38px, min(12vw, 7.4vh), 68px);
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--sand);
+}
+
+body {
+  color: var(--navy);
+  font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* ---------- Sky ---------- */
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(#6fc8de 0%, #aee0e4 24%, #ffe6c4 42%, #ffcfa3 50%);
+}
+.scene > * { position: absolute; }
+
+.sun {
+  top: 37%;
+  left: 50%;
+  width: 124px;
+  height: 124px;
+  margin-left: -62px;
+  border-radius: 50%;
+  background: #fff0b8;
+  box-shadow: 0 0 50px 22px #ffe9a8, 0 0 130px 70px rgb(255 214 140 / .55);
+  animation: glow 7s ease-in-out infinite alternate;
+}
+
+.cloud {
+  left: 0;
+  width: 120px;
+  height: 34px;
+  border-radius: 34px;
+  background: #fff;
+  opacity: .8;
+  animation: drift 80s linear infinite;
+}
+.cloud::before, .cloud::after {
+  content: "";
+  position: absolute;
+  bottom: 8px;
+  border-radius: 50%;
+  background: inherit;
+}
+.cloud::before { left: 20px; width: 46px; height: 46px; }
+.cloud::after { left: 54px; width: 36px; height: 36px; }
+.cloud-1 { top: 8%; animation-delay: -56s; }
+.cloud-2 { top: 34%; scale: .7; animation-duration: 105s; animation-delay: -22s; }
+.cloud-3 { top: 40%; scale: .5; animation-duration: 130s; animation-delay: -104s; }
+
+.gull {
+  left: 0;
+  width: 38px;
+  fill: none;
+  stroke: #37687a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  animation: fly 34s linear infinite;
+}
+.gull path { transform-origin: 50% 60%; animation: flap 1.5s ease-in-out infinite alternate; }
+.gull-1 { top: 35%; animation-delay: -10s; }
+.gull-2 { top: 38%; width: 26px; animation-delay: -8s; }
+
+/* ---------- Sea ---------- */
+.sea {
+  top: 49%;
+  left: 0;
+  right: 0;
+  height: 22%;
+  background: linear-gradient(#a5dfd9, #55bfc8 45%, #2fa9b9);
+}
+.glints i {
+  position: absolute;
+  left: 50%;
+  height: 3px;
+  border-radius: 3px;
+  background: #fff6d8;
+  animation: glint 3s ease-in-out infinite alternate;
+}
+.glints i:nth-child(1) { top: 4%;  width: 96px; margin-left: -48px; }
+.glints i:nth-child(2) { top: 10%; width: 60px; margin-left: -44px; animation-delay: -1.2s; }
+.glints i:nth-child(3) { top: 16%; width: 74px; margin-left: -22px; animation-delay: -2.1s; }
+.glints i:nth-child(4) { top: 22%; width: 42px; margin-left: -36px; animation-delay: -.6s; }
+.glints i:nth-child(5) { top: 28%; width: 50px; margin-left: -8px;  animation-delay: -1.7s; }
+.glints i:nth-child(6) { top: 34%; width: 26px; margin-left: -18px; animation-delay: -2.6s; }
+
+.boat {
+  top: calc(50% - 52px);
+  left: 74%;
+  width: 56px;
+  fill: none;
+  transform-origin: 50% 90%;
+  animation: rock 5s ease-in-out infinite alternate;
+}
+
+/* Each strip holds the same wave repeated, so sliding half its width loops seamlessly. */
+.wave { left: 0; right: 0; animation: swell 6s ease-in-out infinite alternate; }
+.wave svg, .wash svg {
+  display: block;
+  width: max(200vw, 1600px);
+  overflow: visible;
+  animation: roll 18s linear infinite;
+}
+.wave svg { height: 32px; }
+.wave::after {
+  content: "";
+  display: block;
+  height: 12vh;
+  margin-top: -1px;
+  background: var(--water);
+}
+.body { fill: var(--water); }
+.crest, .foam {
+  fill: none;
+  stroke: #f1fffc;
+  stroke-width: 3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.crest { opacity: .75; }
+
+.wave-1 { --water: #46b8c3; top: 54%; }
+.wave-1 svg { animation-duration: 26s; }
+.wave-2 { --water: #2aa3b5; top: 58%; animation-duration: 5s; animation-delay: -2s; }
+.wave-2 svg { animation-duration: 19s; animation-direction: reverse; }
+.wave-3 { --water: #178ba3; top: 62.5%; animation-duration: 5.6s; animation-delay: -3.5s; }
+.wave-3 svg { animation-duration: 14s; }
+/* Ends above the foam line at low tide, so no deep water shows on the sand. */
+.wave-3::after { height: calc(11.7vh - 32px); }
+
+/* ---------- Shore ---------- */
+.sand {
+  inset: 68% 0 0;
+  background:
+    radial-gradient(circle, rgb(178 132 72 / .35) 1px, transparent 1.6px) 0 0 / 23px 19px,
+    radial-gradient(circle, rgb(255 255 255 / .6) 1px, transparent 1.6px) 9px 7px / 31px 27px,
+    linear-gradient(#eacb93, var(--sand) 55%);
+}
+.wet-sand {
+  top: 68%;
+  left: -10%;
+  right: -10%;
+  height: 16.5%;
+  border-radius: 0 0 50% 50% / 0 0 22px 22px;
+  background: #cda66c;
+  animation: dry 8s ease-in-out infinite alternate;
+}
+.wash {
+  --water: #35b3bd;
+  top: 67%;
+  left: 0;
+  right: 0;
+  animation: wash 8s ease-in-out infinite alternate;
+}
+.wash svg { height: 16vh; animation-duration: 30s; }
+.foam { stroke: #fff; stroke-width: 11; }
+
+.starfish, .shell { bottom: calc(max(env(safe-area-inset-bottom), 16px) + 26px); }
+.starfish { left: 4.5%; width: 13vw; max-width: 62px; rotate: -16deg; }
+.shell { right: 4.5%; width: 12vw; max-width: 58px; rotate: 14deg; }
+
+/* ---------- Title and button ---------- */
+.home {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding:
+    calc(env(safe-area-inset-top) + 7vh)
+    env(safe-area-inset-right)
+    calc(max(env(safe-area-inset-bottom), 16px) + 20px)
+    env(safe-area-inset-left);
+}
+
+.title { display: grid; gap: calc(var(--tile) * .26); justify-items: center; }
+.word { display: flex; gap: calc(var(--tile) * .1); }
+.tile {
+  display: grid;
+  place-items: center;
+  width: var(--tile);
+  height: calc(var(--tile) * 1.2);
+  border-radius: calc(var(--tile) * .2);
+  background: linear-gradient(#fffdf6, #fbefd8);
+  box-shadow:
+    inset 0 0 0 1.5px #fff,
+    0 calc(var(--tile) * .1) 0 #15839a,
+    0 calc(var(--tile) * .24) 14px rgb(13 66 87 / .28);
+  font-size: calc(var(--tile) * .74);
+  font-weight: 800;
+  line-height: 1;
+  animation: bob 3.6s ease-in-out calc(var(--i) * -.45s) infinite alternate;
+}
+
+.intro { display: grid; justify-items: center; gap: clamp(14px, 2.8vh, 30px); }
+.how-to {
+  padding: 12px 22px;
+  display: grid;
+  gap: 5px;
+  list-style: none;
+  text-align: center;
+  border-radius: 22px;
+  background: rgb(255 253 246 / .86);
+  box-shadow: 0 4px 14px rgb(13 66 87 / .16);
+  font-size: clamp(16px, 4.5vw, 20px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.actions { position: relative; display: grid; justify-items: center; }
+.start {
+  width: min(62vw, 300px);
+  min-height: 70px;
+  border: 0;
+  border-radius: 35px;
+  background: linear-gradient(#14798f, #0c5a73);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), 0 6px 0 #083f52, 0 14px 22px rgb(94 62 20 / .3);
+  color: #fff;
+  font: inherit;
+  font-size: clamp(22px, 6.2vw, 28px);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .1s, box-shadow .1s;
+}
+.actions .home-button { margin-top: 18px; }
+.start:active {
+  transform: translateY(5px);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .3), 0 1px 0 #083f52, 0 5px 10px rgb(94 62 20 / .3);
+}
+.start:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+
+/* Phone turned sideways */
+@media (orientation: landscape) and (max-height: 520px) {
+  :root { --tile: clamp(30px, 5.6vw, 50px); }
+  .title { display: flex; gap: calc(var(--tile) * .5); }
+  .home { padding-top: calc(env(safe-area-inset-top) + 5vh); }
+  .start { min-height: 56px; }
+  .intro { gap: 14px; }
+  .how-to { padding: 8px 20px; gap: 2px; font-size: 16px; }
+  .actions { grid-auto-flow: column; gap: 16px; align-items: center; }
+  .actions .home-button { width: 200px; margin-top: 0; }
+  .sun { width: 80px; height: 80px; margin-left: -40px; }
+}
+
+/* ---------- Game screen ---------- */
+[hidden] { display: none !important; }
+
+.game {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  padding:
+    calc(env(safe-area-inset-top) + 10px)
+    calc(env(safe-area-inset-right) + 6px)
+    max(env(safe-area-inset-bottom), 12px)
+    calc(env(safe-area-inset-left) + 6px);
+  background: linear-gradient(#c9eeec, #93d9db 60%, #5fc3cb 82%);
+}
+.shore { position: absolute; left: 0; bottom: 0; width: 100%; height: 17%; }
+
+/* Everything is sized from one tile, so the bank always holds exactly seven. */
+.table { position: relative; height: 100%; container-type: size; }
+.layout {
+  --w: min(100cqw / 7.2, 100cqh / 13, 84px);
+  --h: calc(var(--w) * 1.13);
+  height: 100%;
+  width: calc(var(--w) * 7.16);
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+}
+/* Side piles, stay and bank sit together, so the stay reads as one thin row. */
+.lower { width: 100%; display: grid; justify-items: center; gap: calc(var(--w) * .08); }
+
+.piece {
+  position: absolute;
+  width: calc(var(--w) - 1px);
+  height: calc(var(--h) - 1px);
+  padding-bottom: calc(var(--w) * .09);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 1.5px solid var(--navy);
+  border-radius: calc(var(--w) * .13);
+  background: linear-gradient(#fffdf6, #fdf3df) 0 0 / 100% calc(100% - var(--w) * .09) no-repeat #15839a;
+}
+.piece img { grid-area: 1 / 1; display: block; width: calc(var(--w) * .82); height: calc(var(--w) * .82); }
+.piece::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(18 58 78 / .5);
+  opacity: 0;
+  transition: opacity .25s;
+  pointer-events: none;
+}
+.piece.covered::after { opacity: 1; }
+button.piece { margin: 0; padding-inline: 0; padding-top: 0; font: inherit; cursor: pointer; }
+button.piece:disabled { cursor: default; }
+button.piece:focus-visible { outline: 3px solid #ff7a59; }
+
+/* Logo: the home screen title, small and on one line */
+.top { width: 100%; display: flex; align-items: center; justify-content: space-between; }
+.home-tile {
+  flex: none;
+  width: calc(var(--w) * .88);
+  height: calc(var(--w) * .88);
+  padding: 0 0 calc(var(--w) * .06);
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--navy);
+  border-radius: calc(var(--w) * .18);
+  background: linear-gradient(#fffdf6, #fdf3df) 0 0 / 100% calc(100% - var(--w) * .06) no-repeat #15839a;
+  cursor: pointer;
+}
+.home-tile img { width: calc(var(--w) * .56); height: calc(var(--w) * .56); }
+.home-tile:active { transform: translateY(2px); }
+.home-tile:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.logo { --tile: calc(var(--w) * .43); font-size: 1em; line-height: 1; }
+.logo .title { display: flex; gap: calc(var(--tile) * .5); }
+.logo .tile {
+  animation: none;
+  box-shadow: inset 0 0 0 1px #fff, 0 calc(var(--tile) * .1) 0 #15839a, 0 calc(var(--tile) * .2) 6px rgb(13 66 87 / .22);
+}
+
+/* 1. Main pile: positions are in half tiles, 12 across and 11 down */
+.pile { position: relative; width: calc(var(--w) * 6); height: calc(var(--h) * 5.5); }
+.pile .piece { left: calc(var(--x) * var(--w) / 2); top: calc(var(--y) * var(--h) / 2); }
+
+/* 2. Side piles, fanned outward */
+.sides { width: 100%; display: flex; justify-content: space-between; }
+.side { position: relative; width: calc(var(--w) * 1.91); height: var(--h); }
+.side-left .piece { left: calc(var(--n) * var(--w) * .13); }
+.side-right .piece { right: calc(var(--n) * var(--w) * .13); }
+
+/* 3. Stay: open space for up to seven tiles, same size as the bank */
+.stay {
+  position: relative;
+  box-sizing: content-box;
+  width: calc(var(--w) * 7);
+  height: var(--h);
+  padding: calc(var(--w) * .08);
+}
+
+/* 4. Bank: fits exactly seven tiles */
+.bank {
+  position: relative;
+  box-sizing: content-box;
+  width: calc(var(--w) * 7);
+  height: var(--h);
+  padding: calc(var(--w) * .08);
+  border-radius: calc(var(--w) * .2);
+  background: #0f4a61;
+  box-shadow: inset 0 4px 10px rgb(3 26 38 / .65), 0 2px 0 rgb(255 255 255 / .65);
+}
+
+.stay .piece, .bank .piece {
+  top: calc(var(--w) * .08);
+  left: calc(var(--w) * (.08 + var(--n)));
+}
+.bank .piece { transition: left .2s ease-out; }
+.bank .piece.won { animation: won .26s ease-in forwards; }
+
+.tools { width: 100%; display: flex; justify-content: space-around; }
+.tool {
+  width: calc(var(--w) * 1.28);
+  height: calc(var(--w) * 1.28);
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--navy);
+  border-radius: calc(var(--w) * .32);
+  background: linear-gradient(#5fd0dc, #1f93ad);
+  box-shadow: inset 0 0 0 2.5px #d9f5f3, 0 4px 0 var(--navy);
+  cursor: pointer;
+  transition: transform .1s, box-shadow .1s, opacity .2s, filter .2s;
+}
+.tool span {
+  width: calc(var(--w) * .92);
+  height: calc(var(--w) * .98);
+  padding-bottom: calc(var(--w) * .08);
+  display: grid;
+  place-items: center;
+  rotate: 10deg;
+  border: 1.5px solid var(--navy);
+  border-radius: calc(var(--w) * .16);
+  background: linear-gradient(#fffdf6, #fdf3df) 0 0 / 100% calc(100% - var(--w) * .08) no-repeat #15839a;
+}
+.tool img { width: calc(var(--w) * .68); height: calc(var(--w) * .68); rotate: -10deg; }
+.tool:active:enabled { transform: translateY(3px); box-shadow: inset 0 0 0 2.5px #d9f5f3, 0 1px 0 var(--navy); }
+.tool:disabled { filter: grayscale(1); opacity: .45; cursor: default; }
+.tool:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* The sea always comes in from the top, toward the beach at the bottom.
+   Used by the shuffle wave (depth set in game.js) and the tide in the endings. */
+.shuffle-wave, .tide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(#14798f, #249db2 55%, #45bcc7);
+  pointer-events: none;
+  will-change: transform;
+}
+.shuffle-wave svg, .tide svg {
+  position: absolute;
+  left: 0;
+  width: max(200vw, 1600px);
+  animation: roll 9s linear infinite;
+}
+.edge { top: calc(100% - 1px); }
+.edge-back { --water: #a5e3e4; height: 66px; animation-duration: 12s; animation-direction: reverse; }
+.edge-front { --water: #45bcc7; height: 42px; }
+.shuffle-wave .crest, .tide .crest { stroke: #fff; opacity: 1; }
+.edge-front .crest { stroke-width: 11; }
+.edge-back .crest { stroke-width: 5; opacity: .9; }
+.ripple { height: 34px; }
+.shuffle-wave .ripple .crest, .tide .ripple .crest { stroke-width: 4; opacity: .35; }
+.ripple-1 { top: 26%; animation-duration: 15s; }
+.ripple-2 { top: 52%; animation-duration: 12s; animation-direction: reverse; }
+.ripple-3 { top: 77%; animation-duration: 10s; }
+
+/* ---------- Endings ---------- */
+.ending { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: center; }
+
+/* The tide waits above the screen, comes partway down as a warning, then nearly to the beach. */
+.tide {
+  top: -12px; /* spare water, so the swell never shows a gap */
+  height: calc(86% + 12px);
+  opacity: .94;
+  transform: translateY(calc(-100% - 90px));
+  transition: transform 1.7s cubic-bezier(.35, .1, .3, 1);
+  animation: tide-swell 4s ease-in-out infinite alternate;
+}
+.warn .tide { transform: translateY(-32%); }
+.lose .tide, .win .tide { transform: none; }
+.ebb .tide { transition: transform .9s ease-in; }
+.ebb .card { display: none; }
+
+.shower { position: absolute; inset: 0; pointer-events: none; }
+.shower img { position: absolute; top: -70px; animation: shower 5s linear infinite backwards; }
+
+.card {
+  position: relative;
+  width: min(86vw, 360px);
+  max-height: 92%;
+  padding: 22px 22px 20px;
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  border: 2px solid var(--navy);
+  border-radius: 28px;
+  background: linear-gradient(#fffdf6, #fdf0d8);
+  box-shadow: 0 8px 0 #15839a, 0 20px 36px rgb(3 26 38 / .4);
+  animation: card-in .45s cubic-bezier(.3, 1.5, .5, 1) .25s both;
+}
+.warn .card { animation-delay: 1s; }
+.lose .card, .win .card { animation-delay: 1.4s; }
+.card img { width: 96px; height: 96px; }
+.card h2 { font-size: 29px; font-weight: 800; line-height: 1.12; text-wrap: balance; }
+.card p { font-size: 19px; font-weight: 500; line-height: 1.35; text-wrap: balance; }
+.card .start { width: 100%; min-height: 62px; margin-top: 6px; font-size: 24px; }
+.home-button {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 4px;
+  border: 2px solid #14798f;
+  border-radius: 27px;
+  background: #fff;
+  color: #0c5a73;
+  font: inherit;
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.home-button:active { background: #d9f0f0; }
+.card button:focus-visible { outline: 4px solid #ff7a59; outline-offset: 3px; }
+
+@media (max-height: 520px) {
+  .card img { display: none; }
+  .card { gap: 6px; padding: 14px 20px; }
+  .card .start, .home-button { min-height: 46px; }
+}
+
+/* ---------- Motion ---------- */
+@keyframes won { 35% { transform: scale(1.16); opacity: 1; } to { transform: scale(0); opacity: 0; } }
+@keyframes tide-swell { from { translate: 0 -5px; } to { translate: 0 7px; } }
+@keyframes card-in { from { transform: translateY(24px) scale(.8); opacity: 0; } }
+@keyframes shower { to { transform: translateY(calc(100vh + 140px)) rotate(300deg); } }
+@keyframes roll { to { transform: translateX(-50%); } }
+@keyframes swell { from { transform: translateY(-5px); } to { transform: translateY(7px); } }
+@keyframes wash { from { transform: translateY(-1.5vh); } to { transform: translateY(2vh); } }
+@keyframes dry { from { opacity: .35; } to { opacity: .85; } }
+@keyframes drift { from { transform: translateX(-200px); } to { transform: translateX(calc(100vw + 200px)); } }
+@keyframes fly {
+  from { transform: translate(-80px, 20px); }
+  50% { transform: translate(50vw, -14px); }
+  to { transform: translate(calc(100vw + 80px), 10px); }
+}
+@keyframes flap { from { transform: scaleY(1.15); } to { transform: scaleY(.45); } }
+@keyframes rock { from { transform: translateY(-2px) rotate(-4deg); } to { transform: translateY(3px) rotate(4deg); } }
+@keyframes glint { from { opacity: .25; transform: scaleX(.6); } to { opacity: .95; transform: scaleX(1.1); } }
+@keyframes glow { from { transform: scale(1); } to { transform: scale(1.05); } }
+@keyframes bob { from { transform: translateY(-3px); } to { transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-play-state: paused !important; transition: none !important; }
+  /* Endings go straight to their finished look. */
+  .ending, .ending *, .bank .piece.won { animation: none !important; }
+  .shower { display: none; }
+}
