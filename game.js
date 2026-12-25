@@ -7,7 +7,7 @@ const TILES_PER_SYMBOL = 6;
 const STAGES = [5, 3, 3, 4];
 // The share of all tiles that then trade places at random, anywhere in the piles.
 // 0 is very easy, 1 is a completely random deal. Small changes matter a lot.
-const MIXED_SHARE = 0.4;
+const MIXED_SHARE = 0.75;
 const SIDE_PILE_SIZE = 8;
 const BANK_SIZE = 7;
 const FLY_MS = 280;
